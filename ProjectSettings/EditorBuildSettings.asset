@@ -1,0 +1,171 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Init.unity
+    guid: 88a5acb1125ee1842a754c83a50ea6a0
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Main.unity
+    guid: b348bab4d0bcc4249974860e9b60da73
+  - enabled: 0
+    path: Assets/GemHunterMatch/Scenes/Level_Scene.unity
+    guid: 63c1cea72f42eb4499f63e14abbf909d
+  - enabled: 0
+    path: Assets/Scenes/SampleScene.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level1.unity
+    guid: e648e375d168547928b20d5697f03cfb
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level2.unity
+    guid: cef0a6256b6cc41a2b9c230466e59854
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level3.unity
+    guid: 6f8636eea4fd4465593f170e96739fcc
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level4.unity
+    guid: 5c340f12efa331545b8fb492bc5c1553
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level5.unity
+    guid: 388a98d949e4eeb4cb20f30899a40d54
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level6.unity
+    guid: b07925640849a3d429b092c799470925
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level7.unity
+    guid: f84bc6c6d4654a74487de6864229f6e2
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level8.unity
+    guid: 51d0f9dd5453c324fabe27e33d77ed24
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level9.unity
+    guid: bd80ae4b1207b174296b1b81b5f9e6c4
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level10.unity
+    guid: bde203f0a3a42d54299fd34063a97eb7
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level11.unity
+    guid: 7a6852ce84d941f4595de4079318b6a9
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level12.unity
+    guid: fd918f7f2f87a2a4095bbe7093bfafd4
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level13.unity
+    guid: ff43e8a9cb097204a946c64950535861
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level14.unity
+    guid: d70719610ff95e2459a1d08e7e480c33
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level15.unity
+    guid: 40c1cfa990047f5459beb5ab3a12fe48
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level16.unity
+    guid: 4e01aa6fd33809b4792417b4e178fa8f
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level17.unity
+    guid: 3b813451bea2898468ef798a24069bf3
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level18.unity
+    guid: e154908d52468144da4aae9e6405ab07
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level19.unity
+    guid: 531cc0ecd16f68a4fb8bfbe839e6fc47
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level20.unity
+    guid: 798eb435036570b4eb51c40621ede959
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level21.unity
+    guid: bb12b0261145c034fbb2afad4996fe16
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level22.unity
+    guid: 75d699c382ffdda40867e7e7891cfafe
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level23.unity
+    guid: 6ff44db936dc54c47b6ce69d56efc951
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level24.unity
+    guid: c5ec09661d0abf54fa457b4a86e686e5
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level25.unity
+    guid: 103adbcea69633c4ea567a6a5d100c20
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level26.unity
+    guid: e7ded89ae29846e459ca9b2adbbf9f9a
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level27.unity
+    guid: cf0b4ea904df643408986ffef044de99
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level28.unity
+    guid: edf4f0d9b37cc9e4e83669953fbbaae6
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level29.unity
+    guid: 22af1a2d686188340818f2fab47d1eea
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level30.unity
+    guid: 8bd9492260bc9654b9dbe5a44793f701
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level31.unity
+    guid: 8b446c63a26c4a542a42203720b03c79
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level32.unity
+    guid: 6d1401f470f3e2e41b17291aa440e1db
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level33.unity
+    guid: bb76eff5eee544446865f4472d72fab4
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level34.unity
+    guid: 6735016120d1e8e4690016c9ef8432f9
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level35.unity
+    guid: 6cf1862b7059f5741907853339356b6a
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level36.unity
+    guid: a2d5e833a371bfc49b7c57bdde047d34
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level37.unity
+    guid: 1956c1e63a42d52498ff3f5e7964eadc
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level38.unity
+    guid: d192502a3eb42a0499f9149dbc17f05c
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level39.unity
+    guid: 09d6a16aa8b1f0741b1cb970a908095f
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level40.unity
+    guid: 0ea659eb972893a4c8dacab290a852ed
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level41.unity
+    guid: 9ed593e0ed023224b9e09e1c419db6e0
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level42.unity
+    guid: 730b98087f968ec4ea42b1aba8c121c3
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level43.unity
+    guid: ee77483c3cbdb324e9193ea3adecef49
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level44.unity
+    guid: 257960dd1f7decc4ea71ba801eafa6bf
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level45.unity
+    guid: b42ae35a42afdf046bf728f8a75be9e2
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level46.unity
+    guid: fdc8ace3ac85aca42914a12290cd8918
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level47.unity
+    guid: b3bcc3cea4e4c6d4aad570d76b8da012
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level48.unity
+    guid: 5c4077eb45778e94f9caecc9b64b2663
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level49.unity
+    guid: dc44baf341ad6b741989353137151ff7
+  - enabled: 1
+    path: Assets/GemHunterMatch/Scenes/Level50.unity
+    guid: 4d5f5973caab8ad4b90a72c2113e8e93
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0
