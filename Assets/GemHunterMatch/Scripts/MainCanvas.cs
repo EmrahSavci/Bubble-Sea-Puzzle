@@ -50,6 +50,14 @@ public class MainCanvas : MonoBehaviour
         });
       
     }
+    public void RestartLevel()
+    {
+        UIHandler.Instance.FadeOut(() =>
+        {
+            
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        });
+    }
     public void GoBackMainMenu()
     {
         MainMenuPanel.SetActive(false);

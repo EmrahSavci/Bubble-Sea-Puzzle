@@ -3422,7 +3422,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 554.2225, y: -84.6001}
+  m_AnchoredPosition: {x: 554.2225, y: -84.6}
   m_SizeDelta: {x: 456.6, y: 169.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &332389538
@@ -11365,8 +11365,34 @@ MonoBehaviour:
     m_ResolutionCaptureMode: 1
     m_Resolutions:
     - m_Active: 1
-      m_Width: 1024
-      m_Height: 500
+      m_Width: 1242
+      m_Height: 2688
+      m_Scale: 1
+      m_PPI: 0
+      m_ForcedUnityPPI: 0
+      m_ResolutionName: 
+      m_Ratio: 207:448
+      m_Stats: 0
+      m_Category: Custom
+      m_FileName: 
+      m_Orientation: 0
+      m_IgnoreOrientation: 0
+    - m_Active: 1
+      m_Width: 1284
+      m_Height: 2778
+      m_Scale: 1
+      m_PPI: 0
+      m_ForcedUnityPPI: 0
+      m_ResolutionName: 
+      m_Ratio: 214:463
+      m_Stats: 0
+      m_Category: Custom
+      m_FileName: 
+      m_Orientation: 0
+      m_IgnoreOrientation: 0
+    - m_Active: 1
+      m_Width: 2048
+      m_Height: 2732
       m_Scale: 1
       m_PPI: 0
       m_ForcedUnityPPI: 0
@@ -13971,6 +13997,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2103204738}
+        m_TargetAssemblyTypeName: MainCanvas, Assembly-CSharp
+        m_MethodName: RestartLevel
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
