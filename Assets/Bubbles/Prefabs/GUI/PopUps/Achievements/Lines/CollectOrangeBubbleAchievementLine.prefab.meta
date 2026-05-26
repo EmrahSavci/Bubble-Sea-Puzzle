@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 280343456eb3dba4498d8f5f0482ae1f
+timeCreated: 1493816696
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 135537
+  packageName: "MK Bubble Shooter Kit \u2022 Underwater Pop Game Template"
+  packageVersion: 3.3.0
+  assetPath: Assets/Bubbles/Prefabs/GUI/PopUps/Achievements/Lines/CollectOrangeBubbleAchievementLine.prefab
+  uploadId: 888230

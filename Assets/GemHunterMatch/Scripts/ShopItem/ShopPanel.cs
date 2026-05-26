@@ -22,7 +22,7 @@ public class ShopPanel : MonoBehaviour
     {
         for (int i = 0; i < buyButtons.Length; i++)
         {
-            if (buttonPrice[i] <= GameManager.Instance.Coins)
+            if (shopItemBonusItems[i].Price <= GameManager.Instance.Coins)
                 buyButtons[i].interactable = true;
             else
                 buyButtons[i].interactable= false;
@@ -32,7 +32,7 @@ public class ShopPanel : MonoBehaviour
     public void BuyItem(int itemIndex)
     {
         shopItemBonusItems[itemIndex].Buy();
-        GameManager.Instance.ChangeCoins(-buttonPrice[itemIndex]);
+        GameManager.Instance.ChangeCoins(-shopItemBonusItems[itemIndex].Price);
         PriceControll();
     }
     public void WatchLiveRewardAds()

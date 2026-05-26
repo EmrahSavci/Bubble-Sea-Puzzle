@@ -88,11 +88,20 @@ namespace Match3
         public AudioClip SwipSound;
         public AudioClip FallSound;
         public AudioClip CoinSound;
+        public AudioClip BuySound;
+
+        public AudioClip LiveLoseSound;
+        public AudioClip LiveWinSound;
 
         public AudioClip WinVoice;
         public AudioClip LooseVoice;
 
         public AudioClip WinSound;
         public AudioClip LooseSound;
+
+        public AudioClip ButtonClickSound;
+
+        public AudioClip PopUpClick;
+        public AudioClip PopUpOpen;
     }
 }

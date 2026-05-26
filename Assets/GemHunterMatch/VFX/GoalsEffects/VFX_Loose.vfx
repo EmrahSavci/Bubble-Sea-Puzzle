@@ -42,7 +42,7 @@ MonoBehaviour:
     x: 296
     y: -791
     width: 4645
-    height: 2928
+    height: 2930
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -9939,7 +9939,7 @@ MonoBehaviour:
   m_Parent: {fileID: 114350483966674976}
   m_Children:
   - {fileID: 8926484042661615338}
-  m_UIPosition: {x: 730, y: -477}
+  m_UIPosition: {x: 721, y: -480}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []

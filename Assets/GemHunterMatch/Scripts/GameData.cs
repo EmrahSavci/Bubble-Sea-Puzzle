@@ -11,6 +11,8 @@ public class GameData : MonoBehaviour
     public string LevelIndexKey = "LevelIndex";
     public string RemoveAdsKey = "RemoveAds";
 
+    public string SoundKey = "Sound";
+    public string MusicKey = "Music";
 
     private void Awake()
     {

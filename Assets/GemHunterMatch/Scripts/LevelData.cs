@@ -52,6 +52,8 @@ namespace Match3
             Instance = this;
             RemainingMove = MaxMove;
             GoalLeft = Goals.Length;
+            MainCanvas.Instance.OpenGameUI(true);
+            CanvasGameUI.Instance.RefreshUI();
             GameManager.Instance.StartLevel();
             Interstitial.instance.LoadInterstitialAd();
            
@@ -106,9 +108,9 @@ namespace Match3
                 {
                     if (goal.Count == 0)
                         return false;
-                
-                    UIHandler.Instance.AddMatchEffect(gem);
-                
+
+                    // UIHandler.Instance.AddMatchEffect(gem);
+                    CanvasGameUI.Instance.PlayMatchFlyEffect(gem);//birleþme efektini oynat
                     goal.Count -= 1;
                     OnGoalChanged?.Invoke(gem.GemType, goal.Count);
 

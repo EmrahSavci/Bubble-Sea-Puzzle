@@ -134,6 +134,7 @@ namespace Match3
         {
             Instance = this;
             m_Document = GetComponent<UIDocument>();
+           
         }
 
         private void Start()
@@ -296,7 +297,7 @@ namespace Match3
                 m_FadeCallback = null;
             });
             
-            CreateBottomBar();
+           // CreateBottomBar();
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             m_DebugMenuRoot = new VisualElement();
@@ -322,6 +323,7 @@ namespace Match3
             
             ApplySafeArea(m_Document.rootVisualElement.Q<VisualElement>("FullContent"));
             ApplySafeArea(m_EndScreen);
+            Display(false);
         }
     
         public void Init()
@@ -387,6 +389,8 @@ namespace Match3
             mainCamera = Camera.main;
 
             m_ShopRoot.style.display = DisplayStyle.None;
+            MainCanvas.Instance.OpenGameUI(true);
+            Display(false); //SAHNEDE GİRİLİNCE ESKİ UI GÖZÜKMESİN DİYE
         }
 
         public void Display(bool displayed)
@@ -428,8 +432,8 @@ namespace Match3
         void ShowWin()
         {
             GameManager.Instance.WinTriggered();
-            TriggerCharacterAnimation(CharacterAnimation.Win);
-
+            //TriggerCharacterAnimation(CharacterAnimation.Win);
+            MainCanvas.Instance.OpenGameUI(false);
             m_EndTitleContent.style.display = DisplayStyle.Flex;
             //m_LoseTitle.style.display = DisplayStyle.None;
             //m_WinTitle.style.display = DisplayStyle.Flex;
@@ -446,8 +450,9 @@ namespace Match3
         void ShowLose()
         {
             GameManager.Instance.LooseTriggered();
-            TriggerCharacterAnimation(CharacterAnimation.Lose);
-            
+            // TriggerCharacterAnimation(CharacterAnimation.Lose);
+            MainCanvas.Instance.OpenGameUI(false);
+            MainCanvas.Instance.OpenTopPanel();//Oyun bittiğinde top panel açılarak oyuncuya  coin ve live  bilgilerini gösteriyoruz.
             //m_EndTitleContent.style.display = DisplayStyle.Flex;
             //m_WinTitle.style.display = DisplayStyle.None;
             //m_LoseTitle.style.display = DisplayStyle.Flex;
@@ -675,23 +680,27 @@ namespace Match3
         }
 
         public void UpdateBottomBar()
-        {
-            int currentBonus = 0;
-            foreach (var child in m_BottomBarRoot.Children())
-            {
-                var count = child.Q<Label>("LabelBoosterNumber");
-                var bonusButton = child.Q<Button>("ButtonBooster");
+        {   
+            if(CanvasGameUI.Instance != null)
+            CanvasGameUI.Instance.RefreshBottomBar();
+            if(MainCanvas.Instance != null)
+                MainCanvas.Instance.UpdateTopBarData();
+            //int currentBonus = 0;
+            //foreach (var child in m_BottomBarRoot.Children())
+            //{
+            //    var count = child.Q<Label>("LabelBoosterNumber");
+            //    var bonusButton = child.Q<Button>("ButtonBooster");
 
-                if (currentBonus < GameManager.Instance.BonusItems.Count)
-                {
-                    var item = GameManager.Instance.BonusItems[currentBonus];
-                    count.text = PlayerPrefs.GetInt(item.Item.DisplaySprite.name, 1).ToString();// item.Amount.ToString();
-                    
-                    bonusButton.SetEnabled(item.Amount != 0);
-                }
+            //    if (currentBonus < GameManager.Instance.BonusItems.Count)
+            //    {
+            //        var item = GameManager.Instance.BonusItems[currentBonus];
+            //        count.text = PlayerPrefs.GetInt(item.Item.DisplaySprite.name, 1).ToString();// item.Amount.ToString();
 
-                currentBonus += 1;
-            }
+            //        bonusButton.SetEnabled(item.Amount != 0);
+            //    }
+
+            //    currentBonus += 1;
+            //}
         }
 
         public void DeselectBonusItem()

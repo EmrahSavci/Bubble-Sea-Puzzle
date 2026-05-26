@@ -53,10 +53,12 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4cbf1914eab0e2547b559b8c13462cbf, type: 2}
+  - {fileID: -876546973899608171, guid: de89a77b947988849a9d2d1ed2a707c3, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -74,10 +76,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1890678711
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: d02021592ca34a84b995269818c778a7, type: 3}
+  m_Sprite: {fileID: -3834793568041565228, guid: 198f879d59dd6a143a020960d2fb7cf2, type: 3}
   m_Color: {r: 1, g: 0.9843137, b: 0.89411765, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -103,13 +106,13 @@ MonoBehaviour:
   GemType: 99
   MatchEffectPrefabs:
   - {fileID: 701145286679865675, guid: 23b89d4933186fe42b62461fed0dc73e, type: 3}
-  UISprite: {fileID: 21300000, guid: 81f8cf05ae9961b4abfca62c818cef0f, type: 3}
+  UISprite: {fileID: -3834793568041565228, guid: 198f879d59dd6a143a020960d2fb7cf2, type: 3}
   SpeedMultiplier: 1
   CanBeDestroyedWithAdjacentMatch: 1
   HealthStates:
-  - {fileID: 21300000, guid: d02021592ca34a84b995269818c778a7, type: 3}
-  - {fileID: 21300000, guid: 300d57988ceb6154b8ebdc00614b5922, type: 3}
-  - {fileID: 21300000, guid: d78687da77e2a5a4e9cb564a8a9e3988, type: 3}
+  - {fileID: -3834793568041565228, guid: 198f879d59dd6a143a020960d2fb7cf2, type: 3}
+  - {fileID: -2965110200804209401, guid: 14cf62aeca0abcb4e8d0d88bf248e5c2, type: 3}
+  - {fileID: -2625640514825080601, guid: 3512e5e39aa781846bf025facf83736f, type: 3}
   Health: 3
   DamagedClip: {fileID: 8300000, guid: 745b0601a2e6edf419958550bdb2be02, type: 3}
   DamageEffect: {fileID: 8496191591587367252, guid: 4b068e7559536e548a1c9e17faaaf785, type: 3}

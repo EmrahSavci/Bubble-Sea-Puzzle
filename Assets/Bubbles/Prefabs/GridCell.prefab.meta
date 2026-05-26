@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 254a7117d6c43cb46aca34d2fa7de6b3
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 135537
+  packageName: "MK Bubble Shooter Kit \u2022 Underwater Pop Game Template"
+  packageVersion: 3.3.0
+  assetPath: Assets/Bubbles/Prefabs/GridCell.prefab
+  uploadId: 888230

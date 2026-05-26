@@ -171,17 +171,17 @@ namespace Match3
 
             UIHandler.Instance.Init();
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            foreach (var bonus in GameManager.Instance.Settings.BonusSettings.Bonuses)
-            {
-                UIHandler.Instance.RegisterGemToDebug(bonus);
-            }
+//#if UNITY_EDITOR || DEVELOPMENT_BUILD
+//            foreach (var bonus in GameManager.Instance.Settings.BonusSettings.Bonuses)
+//            {
+//                UIHandler.Instance.RegisterGemToDebug(bonus);
+//            }
         
-            foreach (var gem in GameManager.Instance.Board.ExistingGems)
-            {
-                UIHandler.Instance.RegisterGemToDebug(gem);
-            }
-#endif
+//            foreach (var gem in GameManager.Instance.Board.ExistingGems)
+//            {
+//                UIHandler.Instance.RegisterGemToDebug(gem);
+//            }
+//#endif
             
             //fill a lookup of gem type to gem
             m_GemLookup = new Dictionary<int, Gem>();
@@ -1366,6 +1366,11 @@ namespace Match3
                     if (CellContent.TryGetValue(clickedCell, out var content) && content.ContainingGem != null)
                     {
                         GameManager.Instance.UseBonusItem(m_ActivatedBonus, clickedCell);
+                        //if (CanvasGameUI.Instance != null)
+                        //    CanvasGameUI.Instance.OnBoosterUsed();
+
+                        //if (UIHandler.Instance != null)
+                        //    UIHandler.Instance.DeselectBonusItem();
                         m_ActivatedBonus = null;
                         return;
                     }

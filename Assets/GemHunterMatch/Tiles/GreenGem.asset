@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a11575aeb75f4b47aa5e777e84540c2, type: 3}
   m_Name: GreenGem
   m_EditorClassIdentifier: 
-  PreviewEditorSprite: {fileID: 21300000, guid: 6ceb63930b431c74aa7b4d8d80bcb59c, type: 3}
+  PreviewEditorSprite: {fileID: 21300000, guid: 684f86f582073f9468dd7990f1fae355, type: 3}
   PlacedGem: {fileID: 7927807542344970777, guid: 924c8da2c1342cd41a99abdae62388df, type: 3}

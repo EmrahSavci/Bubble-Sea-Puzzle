@@ -69,7 +69,7 @@ namespace Match3
         public int Coins { get; private set; } = 0;
         public int Stars { get; private set; }
         public int Lives { get; private set; } = 5;
-
+        private const string BoosterFirstInitKey = "Booster_First_Init_Done";// Booster İlk açılışta 1 olarak tutuyoruz
         public SoundData Volumes => m_SoundData;
 
         public List<BonusItemEntry> BonusItems = new();
@@ -88,6 +88,7 @@ namespace Match3
         
         private SoundData m_SoundData = new();
         private GameData gameData;
+        [SerializeField] private SoundManager soundManager;
         private void Awake()
         {
             if (s_Instance == this)
@@ -101,15 +102,18 @@ namespace Match3
                 DontDestroyOnLoad(gameObject);
                 
                 Application.targetFrameRate = 60;
-            gameData=GetComponent<GameData>();
+                gameData=GetComponent<GameData>();
                 ClickAction.Enable();
                 ClickPosition.Enable();
 
-                MusicSourceActive = Instantiate(Settings.SoundSettings.MusicSourcePrefab, transform);
+                //MusicSourceActive = Instantiate(Settings.SoundSettings.MusicSourcePrefab, transform);
                 MusicSourceBackground = Instantiate(Settings.SoundSettings.MusicSourcePrefab, transform);
-
-                MusicSourceActive.volume = 1.0f;
-                MusicSourceBackground.volume = 0.0f;
+                
+                // soundManager.BackgroundMusicAudioSource = MusicSourceActive;
+                soundManager.GameMusicAudioSource = MusicSourceBackground;
+                
+                // MusicSourceActive.volume = 1.0f;
+                MusicSourceBackground.volume = 1.0f;
 
                 for (int i = 0; i < 16; ++i)
                 {
@@ -129,7 +133,7 @@ namespace Match3
                 Lives = PlayerPrefs.GetInt(gameData.LiveKey, 5);
                 Coins=PlayerPrefs.GetInt(gameData.CoinKey, 0);
                 Stars=PlayerPrefs.GetInt(gameData.StarKey, 0);
-                
+                InitStartingBoosters();
                 LoadSoundData();
             }
         }
@@ -143,7 +147,26 @@ namespace Match3
         {
             Board = FindFirstObjectByType<Board>();
         }
+        //Boosterların ilk açılışta 1 tane verilmesi için PlayerPrefs kullanarak kontrol ediyoruz, böylece oyuncu oyunu kapatıp açtığında boosterlar sıfırlanmaz.
+        private void InitStartingBoosters()
+        {
+            if (PlayerPrefs.GetInt(BoosterFirstInitKey, 0) == 1)
+                return;
 
+            foreach (var bonusEntry in BonusItems)
+            {
+                if (bonusEntry.Item == null || bonusEntry.Item.DisplaySprite == null)
+                    continue;
+
+                string key = bonusEntry.Item.DisplaySprite.name;
+
+                bonusEntry.Amount = 1;
+                PlayerPrefs.SetInt(key, 1);
+            }
+
+            PlayerPrefs.SetInt(BoosterFirstInitKey, 1);
+            PlayerPrefs.Save();
+        }
         /// <summary>
         /// Called by the LevelData when it awake, notify the GameManager we started a new level.
         /// </summary>
@@ -151,7 +174,7 @@ namespace Match3
         {
             
             GetReferences();
-            UIHandler.Instance.Display(true);
+          // UIHandler.Instance.Display(true);
 
             CloseEffect();
             
@@ -243,11 +266,11 @@ namespace Match3
             }
 #endif
 
-            if (MusicSourceActive.volume < 1.0f)
-            {
-                MusicSourceActive.volume = Mathf.MoveTowards(MusicSourceActive.volume, 1.0f, Time.deltaTime * 0.5f);
-                MusicSourceBackground.volume = Mathf.MoveTowards(MusicSourceBackground.volume, 0.0f, Time.deltaTime * 0.5f);
-            }
+            //if (MusicSourceActive.volume < 1.0f)
+            //{
+            //    MusicSourceActive.volume = Mathf.MoveTowards(MusicSourceActive.volume, 1.0f, Time.deltaTime * 0.5f);
+            //    MusicSourceBackground.volume = Mathf.MoveTowards(MusicSourceBackground.volume, 0.0f, Time.deltaTime * 0.5f);
+            //}
         }
 
         public void ChangeCoins(int amount)
@@ -256,28 +279,35 @@ namespace Match3
             if (Coins < 0)
                 Coins = 0;
           PlayerPrefs.SetInt(gameData.CoinKey, Coins);
-            UIHandler.Instance.UpdateTopBarData();
+           // UIHandler.Instance.UpdateTopBarData();
+           MainCanvas.Instance.UpdateTopBarData();
+            if(amount > 0)
+            PlaySFX(Settings.SoundSettings.CoinSound);
+            else
+                PlaySFX(Settings.SoundSettings.BuySound);
         }
 
         public void WinStar()
         {
             Stars += 1;
             PlayerPrefs.SetInt(gameData.StarKey, Stars);
-            UIHandler.Instance.UpdateTopBarData();
+            MainCanvas.Instance.UpdateTopBarData();
         }
 
         public void AddLive(int amount)
         {
             Lives += amount;
             PlayerPrefs.SetInt(gameData.LiveKey, Lives);
-            UIHandler.Instance.UpdateTopBarData();
+            MainCanvas.Instance.UpdateTopBarData();
+            PlaySFX(Settings.SoundSettings.LiveWinSound);
         }
 
         public void LoseLife()
         {
             Lives -= 1;
             PlayerPrefs.SetInt(gameData.LiveKey, Lives);
-            UIHandler.Instance.UpdateTopBarData();
+            MainCanvas.Instance.UpdateTopBarData();
+            PlaySFX(Settings.SoundSettings.LiveLoseSound);
         }
 
         public void UpdateVolumes()
@@ -306,21 +336,30 @@ namespace Match3
         {
             var existingItem = BonusItems.Find(entry => entry.Item == item);
 
+            string key = item.DisplaySprite.name;
+            int currentAmount = PlayerPrefs.GetInt(key, 0);
+            int newAmount = currentAmount + 1;
+
+            PlayerPrefs.SetInt(key, newAmount);
+            PlayerPrefs.Save();
+
             if (existingItem != null)
             {
-                existingItem.Amount += 1;
-                PlayerPrefs.SetInt(existingItem.Item.DisplaySprite.name, existingItem.Amount);
+                existingItem.Amount = newAmount;
             }
             else
             {
                 BonusItems.Add(new BonusItemEntry()
                 {
-                    Amount = 1,
+                    Amount = newAmount,
                     Item = item
                 });
             }
-            
+
             UIHandler.Instance.UpdateBottomBar();
+
+            //if (CanvasGameUI.Instance != null)
+            //    CanvasGameUI.Instance.RefreshBottomBar();
         }
 
         public void ActivateBonusItem(BonusItem item)
@@ -333,18 +372,44 @@ namespace Match3
         public void UseBonusItem(BonusItem item, Vector3Int cell)
         {
             var existingItem = BonusItems.Find(entry => entry.Item == item);
-            if(existingItem == null) return;
-        
+            if (existingItem == null) return;
+
+            string key = item.DisplaySprite.name;
+            int currentAmount = PlayerPrefs.GetInt(key, 0);
+
+            if (currentAmount <= 0)
+            {
+                existingItem.Amount = 0;
+                ActivateBonusItem(null);
+
+                if (CanvasGameUI.Instance != null)
+                    CanvasGameUI.Instance.RefreshBottomBar();
+
+                return;
+            }
+
             existingItem.Item.Use(cell);
-            existingItem.Amount -= 1;
-            PlayerPrefs.SetInt(existingItem.Item.DisplaySprite.name, existingItem.Amount);
+
+            int newAmount = Mathf.Max(0, currentAmount - 1);
+
+            existingItem.Amount = newAmount;
+            PlayerPrefs.SetInt(key, newAmount);
+            PlayerPrefs.Save();
+
             m_BonusModePrefab?.SetActive(false);
+
             UIHandler.Instance.UpdateBottomBar();
             UIHandler.Instance.DeselectBonusItem();
+
+            if (CanvasGameUI.Instance != null)
+                CanvasGameUI.Instance.OnBoosterUsed();
         }
 
         public AudioSource PlaySFX(AudioClip clip)
         {
+            if(SoundManager.Instance.SoundValue == 0)
+                return null;
+
             var source = m_SFXSourceQueue.Dequeue();
             m_SFXSourceQueue.Enqueue(source);
 
@@ -366,11 +431,14 @@ namespace Match3
             m_LoseEffect.gameObject.SetActive(true);
         }
 
-        void SwitchMusic(AudioClip music)
+        public void SwitchMusic(AudioClip music)
         {
+            if (SoundManager.Instance.MusicValue == 0)
+                return;
+
             MusicSourceBackground.clip = music;
             MusicSourceBackground.Play();
-            (MusicSourceActive, MusicSourceBackground) = (MusicSourceBackground, MusicSourceActive);
+          //  (MusicSourceActive, MusicSourceBackground) = (MusicSourceBackground, MusicSourceActive);
         }
     }
 }

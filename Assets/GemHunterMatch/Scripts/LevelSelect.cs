@@ -67,7 +67,7 @@ public class LevelSelect : MonoBehaviour
         {
 
             Debug.Log("Level seçildi giriliyor: " + gameObject.name);
-                levelScenePanel.gameObject.SetActive(false);
+               // levelScenePanel.gameObject.SetActive(false);
                 UIHandler.Instance.CurrentLevel = levelIndex;
                 SceneManager.LoadScene(levelName);
             

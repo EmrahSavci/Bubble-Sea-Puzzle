@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using Match3;
+using TMPro;
 
 public class MainCanvas : MonoBehaviour
 {
@@ -16,6 +17,58 @@ public class MainCanvas : MonoBehaviour
     public GameObject LosePanel;
     public GameObject ShopPanel;
     public GameObject ShopButtonPanel;
+    public CanvasGameUI CanvasGameUI;
+
+    [Header("Button Panels")]
+    public GameObject ButtonPanels;
+    public Animator TopHeaderAnimator;
+    public Animator BottomHeaderAnimator;
+    [Space(10)]
+    [Header("Texts")]
+    [SerializeField] private Text coinCountText;
+    [SerializeField] private Text liveCountText;
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+    //Menu sahnesine geçildiğinde buton panellerini açar.
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if(scene.name=="Main")
+        {
+            
+            ButtonPanels.SetActive(true);
+            TopHeaderAnimator.Play("Top");
+            BottomHeaderAnimator.Play("Top");
+            
+        }
+        
+    }
+    //Oyun sahnesine geçildiğinde buton panellerini kapatır.
+    public void CloseButtonPanels()
+    {
+        TopHeaderAnimator.Play("Down");
+        BottomHeaderAnimator.Play("Down");
+    }
+
+    //Shop paneli kapatıldığında üst bar kapanır.
+    public void CloseTopPanels()
+    {
+        if(SceneManager.GetActiveScene().name != "Main")
+        TopHeaderAnimator.Play("Down");
+        
+    }
+    public void OpenTopPanel()
+    {
+        
+        TopHeaderAnimator.Play("Top");
+    }
     private void Awake()
     {
         if (Instance == null)
@@ -28,9 +81,15 @@ public class MainCanvas : MonoBehaviour
     }
     void Start()
     {
-       // PlayButton.onClick.AddListener(GotoLevelSelectScene);
+        // PlayButton.onClick.AddListener(GotoLevelSelectScene);
+        UpdateTopBarData();
+        OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
     }
-
+    public void OpenGameUI(bool enable)
+    {
+        CanvasGameUI.gameObject.SetActive(enable);
+        UpdateTopBarData();
+    }
     public void NextLevel()
     {
        UIHandler.Instance.FadeOut(() =>
@@ -43,26 +102,29 @@ public class MainCanvas : MonoBehaviour
     }
     public void GotoLevelSelectScene(string levelName)
     {
-        UIHandler.Instance.FadeOut(() =>
-        {
-            GameManager.Instance.MainMenuOpened();
-            SceneManager.LoadScene(levelName);
-        });
-      
+        SceneManager.LoadScene(levelName);
+        //UIHandler.Instance.FadeOut(() =>
+        //{
+        //    GameManager.Instance.MainMenuOpened();
+        //    SceneManager.LoadScene(levelName);
+        //});
+
     }
     public void RestartLevel()
     {
+        GameManager.Instance.LoseLife();
         UIHandler.Instance.FadeOut(() =>
         {
             
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            
         });
     }
     public void GoBackMainMenu()
     {
         MainMenuPanel.SetActive(false);
         ShopButtonPanel.SetActive(false);
-        LevelSelectPanel.SetActive(true);
+        
         SceneManager.LoadScene("Main");
     }
     public void WinOrLose(bool winOrLose)
@@ -82,15 +144,20 @@ public class MainCanvas : MonoBehaviour
         LosePanel.SetActive(true);
         WinPanel.SetActive(false);
     }
-    public void WatchRewardAds()
+    public void UpdateTopBarData()
     {
-        RewardAds.instance.callback += ExtraRemaininMove;
-        RewardAds.instance.ShowRewardedAd();
+        coinCountText.text = GameManager.Instance.Coins.ToString();
+        liveCountText.text = GameManager.Instance.Lives.ToString();
+       // m_StarLabel.text = GameManager.Instance.Stars.ToString();
     }
-    public void ExtraRemaininMove()
+    
+    
+    public void ButtonSoundPlay()
     {
-        LevelData.Instance.ContinueLevel();
-        LosePanel.SetActive(false);
-        RewardAds.instance.callback -= ExtraRemaininMove;
+        SoundManager.Instance.PlayButtonClickSound();
+    }
+    public void PlayButtonClickSound()
+    {
+        SoundManager.Instance.PlayPopUp();
     }
 }

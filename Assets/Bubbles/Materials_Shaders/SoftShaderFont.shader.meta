@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: f9465c74dbe44cc4bb0de36bef1f6e4e
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 135537
+  packageName: "MK Bubble Shooter Kit \u2022 Underwater Pop Game Template"
+  packageVersion: 3.3.0
+  assetPath: Assets/Bubbles/Materials_Shaders/SoftShaderFont.shader
+  uploadId: 888230

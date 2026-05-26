@@ -53,10 +53,12 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4cbf1914eab0e2547b559b8c13462cbf, type: 2}
+  - {fileID: -876546973899608171, guid: de89a77b947988849a9d2d1ed2a707c3, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -74,10 +76,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1890678711
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4000efab261551842933882182237a1a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 283d922637aa2e14eb781b8e6617e9f9, type: 3}
   m_Color: {r: 0.990566, g: 0.9241891, b: 0.90334636, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -103,7 +106,7 @@ MonoBehaviour:
   GemType: -4
   MatchEffectPrefabs:
   - {fileID: 6740787936956792315, guid: 7ad7d152397dd88418f6ad937eab3285, type: 3}
-  UISprite: {fileID: 21300000, guid: c0227704aa781d5449b9eed7d70b2655, type: 3}
+  UISprite: {fileID: 21300000, guid: 283d922637aa2e14eb781b8e6617e9f9, type: 3}
   SpeedMultiplier: 1
   Shapes:
   - CanMirror: 0
