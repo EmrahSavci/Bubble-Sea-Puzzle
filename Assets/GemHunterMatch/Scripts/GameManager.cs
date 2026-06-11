@@ -87,7 +87,7 @@ namespace Match3
         private VisualEffect m_LoseEffect;
         
         private SoundData m_SoundData = new();
-        private GameData gameData;
+        public GameData gameData;
         [SerializeField] private SoundManager soundManager;
         private void Awake()
         {
@@ -196,7 +196,7 @@ namespace Match3
             }
 
             PoolSystem.AddNewInstance(Settings.VisualSettings.CoinVFX, 12);
-           
+            
             //we delay the board init to leave enough time for all the tile to init
             StartCoroutine(DelayedInit());
         }
@@ -298,7 +298,20 @@ namespace Match3
         {
             Lives += amount;
             PlayerPrefs.SetInt(gameData.LiveKey, Lives);
-            MainCanvas.Instance.UpdateTopBarData();
+            if (Lives >= LifeTimer.Instance.maxLives)
+            {
+                LifeTimer.Instance.ClearLifeTimer();
+                LifeTimer.Instance.CancelLifeNotification();
+            }
+            else if (!PlayerPrefs.HasKey(LifeTimer.Instance.LifeTimerStartKey))
+            {
+                LifeTimer.Instance.SaveLifeTimerStart(DateTime.UtcNow);
+                LifeTimer.Instance.ScheduleLifeNotification();
+            }
+
+            if (MainCanvas.Instance != null)
+                MainCanvas.Instance.UpdateTopBarData();
+
             PlaySFX(Settings.SoundSettings.LiveWinSound);
         }
 
@@ -308,6 +321,15 @@ namespace Match3
             PlayerPrefs.SetInt(gameData.LiveKey, Lives);
             MainCanvas.Instance.UpdateTopBarData();
             PlaySFX(Settings.SoundSettings.LiveLoseSound);
+
+            if (Lives <LifeTimer.Instance.maxLives && !PlayerPrefs.HasKey(LifeTimer.Instance.LifeTimerStartKey))
+            {
+              LifeTimer.Instance.SaveLifeTimerStart(DateTime.UtcNow);
+               // LifeTimer.Instance.ScheduleLifeNotification();W
+            }
+
+            if (MainCanvas.Instance != null)
+                MainCanvas.Instance.UpdateTopBarData();
         }
 
         public void UpdateVolumes()

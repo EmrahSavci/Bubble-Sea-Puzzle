@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 4c95a3616517f5f489bed17b5c60df8f
+AssetOrigin:
+  serializedVersion: 1
+  productId: 135537
+  packageName: "MK Bubble Shooter Kit \u2022 Underwater Pop Game Template"
+  packageVersion: 3.3.0
+  assetPath: Assets/Bubbles/Sprites/Agua/PNG/GUI_PopUps/Other/Pop Up Life Icon.png
+  uploadId: 888230
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -21,7 +28,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 0
+  isReadable: 1
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -141,10 +148,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 135537
-  packageName: "MK Bubble Shooter Kit \u2022 Underwater Pop Game Template"
-  packageVersion: 3.3.0
-  assetPath: Assets/Bubbles/Sprites/Agua/PNG/GUI_PopUps/Other/Pop Up Life Icon.png
-  uploadId: 888230

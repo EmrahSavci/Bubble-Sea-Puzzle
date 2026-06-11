@@ -105,7 +105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GemType: -3
   MatchEffectPrefabs: []
-  UISprite: {fileID: 21300000, guid: 15c87baeab97e004f8d5619ec6c73016, type: 3}
+  UISprite: {fileID: 21300000, guid: 737fa9c653960dc4c97e9ea6812f860e, type: 3}
   SpeedMultiplier: 1
   Shapes:
   - CanMirror: 0

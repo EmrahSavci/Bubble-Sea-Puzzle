@@ -17,8 +17,9 @@ public class MainCanvas : MonoBehaviour
     public GameObject LosePanel;
     public GameObject ShopPanel;
     public GameObject ShopButtonPanel;
+    public GameObject NotLifePanel;
     public CanvasGameUI CanvasGameUI;
-
+    public GameObject GameInPanel;
     [Header("Button Panels")]
     public GameObject ButtonPanels;
     public Animator TopHeaderAnimator;
@@ -102,10 +103,16 @@ public class MainCanvas : MonoBehaviour
     }
     public void GotoLevelSelectScene(string levelName)
     {
+        //GameManager.Instance.MainMenuOpened();
+        if(levelName== "Main"  || levelName=="Level_Select")
+        {
+            GameInPanel.gameObject.SetActive(false);
+        }
+
         SceneManager.LoadScene(levelName);
         //UIHandler.Instance.FadeOut(() =>
         //{
-        //    GameManager.Instance.MainMenuOpened();
+
         //    SceneManager.LoadScene(levelName);
         //});
 
@@ -147,10 +154,13 @@ public class MainCanvas : MonoBehaviour
     public void UpdateTopBarData()
     {
         coinCountText.text = GameManager.Instance.Coins.ToString();
-        liveCountText.text = GameManager.Instance.Lives.ToString();
+        liveCountText.text = PlayerPrefs.GetInt(GameManager.Instance.gameData.LiveKey,5).ToString();// GameManager.Instance.Lives.ToString();
        // m_StarLabel.text = GameManager.Instance.Stars.ToString();
     }
-    
+    public void ShowLifePanel()
+    {
+        NotLifePanel.SetActive(true);
+    }
     
     public void ButtonSoundPlay()
     {

@@ -61,7 +61,7 @@ namespace Match3
         private UIDocument m_Document;
 
         private VisualElement m_CoverElement;
-        private Action m_FadeCallback;
+        public Action m_FadeCallback;
 
         private VisualElement m_GemGoalContent;
         private Label m_MoveCounter;

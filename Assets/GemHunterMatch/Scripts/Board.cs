@@ -163,7 +163,7 @@ namespace Match3
         {
             m_FreezeMoveLock -= 1;
         }
-
+    
         public void Init()
         {
             m_VisualSettingReference = GameManager.Instance.Settings.VisualSettings;
@@ -209,7 +209,7 @@ namespace Match3
                 m_HoldTrailInstance = Instantiate(HoldTrailPrefab);
                 m_HoldTrailInstance.gameObject.SetActive(false);
             }
-
+            ResetBoardForNewLevel();
             ToggleInput(false);
             //we wait couple of frames before fading in, as UI was just init yet so animation would not play
             StartCoroutine(WaitToFadeIn());
@@ -219,9 +219,35 @@ namespace Match3
         {
             yield return null;
             yield return null;
-            UIHandler.Instance.FadeIn(() => { ToggleInput(true); });
-        }
 
+            ToggleInput(false);
+
+            if (UIHandler.Instance != null)
+            {
+                UIHandler.Instance.FadeIn(() =>
+                {
+                    ResetBoardInputState();
+                });
+            }
+
+            // FadeIn callback çalýþmazsa bile input garanti açýlsýn
+            yield return new WaitForSecondsRealtime(0.6f);
+
+            ResetBoardInputState();
+        }
+        public void ResetBoardInputState()
+        {
+            m_InputEnabled = true;
+            m_FinalStretch = false;
+            m_SwipeQueued = false;
+            m_ActivatedBonus = null;
+            m_SwapStage = SwapStage.None;
+
+            if (m_HintIndicator != null)
+                m_HintIndicator.SetActive(false);
+
+            m_SinceLastHint = 0f;
+        }
         //Called by Gem Placer to create a placement cell
         public static void RegisterCell(Vector3Int cellPosition, Gem startingGem = null)
         {

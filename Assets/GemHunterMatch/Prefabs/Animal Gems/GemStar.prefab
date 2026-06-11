@@ -103,7 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e567904f8f33d7249b2d211e57521d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GemType: 10
+  GemType: 5
   MatchEffectPrefabs:
   - {fileID: 8519149161829645249, guid: f4f22f7bed44e2f4abeb41e8a2af3af6, type: 3}
   UISprite: {fileID: 21300000, guid: 5f17538dc5b26fd4cb8942e0d65e9d19, type: 3}

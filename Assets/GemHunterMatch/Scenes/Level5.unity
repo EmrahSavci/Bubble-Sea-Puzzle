@@ -3371,13 +3371,13 @@ MonoBehaviour:
   MaxMove: 20
   LowMoveTrigger: 3
   Goals:
-  - Gem: {fileID: 7927807542344970777, guid: 718ef334972188148a56caad19dfdcdb, type: 3}
+  - Gem: {fileID: 7927807542344970777, guid: 924c8da2c1342cd41a99abdae62388df, type: 3}
     Count: 8
-  - Gem: {fileID: 7927807542344970777, guid: 965a90c1f5033f84893e6061feb813e9, type: 3}
+  - Gem: {fileID: 7927807542344970777, guid: 3d45c7a5c1a18ce408b15ad7a814f987, type: 3}
     Count: 8
-  - Gem: {fileID: 7927807542344970777, guid: b6929c8f4d9909b47b281decc7e392e5, type: 3}
+  - Gem: {fileID: 7927807542344970777, guid: bb60bc505e820734584f3d8bd0a16f53, type: 3}
     Count: 8
-  - Gem: {fileID: 7927807542344970777, guid: 22778e4215bfbf64b87594802c38cfe3, type: 3}
+  - Gem: {fileID: 3930743957587144661, guid: f3e47e37930ff8f48b693da87b4025c7, type: 3}
     Count: 8
   BorderMargin: 0.1
   Background: {fileID: 7645654448152055335}

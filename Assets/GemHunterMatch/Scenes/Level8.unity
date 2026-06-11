@@ -942,7 +942,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 7
-      m_TileSpriteIndex: 7
+      m_TileSpriteIndex: 8
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1365,10 +1365,10 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 2
     m_Data: {fileID: 21300000, guid: 472b4b08f7b89b745beb4c82f9e37511, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: -3834793568041565228, guid: 198f879d59dd6a143a020960d2fb7cf2, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: -3834793568041565228, guid: 198f879d59dd6a143a020960d2fb7cf2, type: 3}
   - m_RefCount: 14
     m_Data: {fileID: 7482667652216324306, guid: ec714f6c2e8f5854c9a7c50c90352116, type: 3}
   - m_RefCount: 11
@@ -3354,7 +3354,7 @@ MonoBehaviour:
     Count: 5
   - Gem: {fileID: 7927807542344970777, guid: 924c8da2c1342cd41a99abdae62388df, type: 3}
     Count: 5
-  BorderMargin: 0.5
+  BorderMargin: 1.1
   Background: {fileID: 7645654448152055335}
   Music: {fileID: 8300000, guid: 800028ab827bd554284b052dc022f8bb, type: 3}
 --- !u!1001 &2232633986011668112

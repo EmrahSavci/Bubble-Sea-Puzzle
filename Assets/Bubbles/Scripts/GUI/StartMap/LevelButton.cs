@@ -100,9 +100,16 @@ namespace Mkey
         }
         void GotoLevel()
         {   
+            if(GameManager.Instance.Lives <= 0)
+            {
+                MainCanvas.Instance.ShowLifePanel();
+                return;
+            }
+
             MainCanvas.Instance.CloseButtonPanels();
             UIHandler.Instance.CurrentLevel = LevelIndex;
-            SceneManager.LoadScene("Level"+LevelIndex);
+            SceneManager.LoadScene("Level" + LevelIndex);
+
         }
     }
 }

@@ -15,6 +15,7 @@ namespace Watermelon
         }
         void Start()
         {
+            if (PlayerPrefs.GetInt("RemoveAds", 0) == 1) return;
            LoadInterstitialAd();
         }
 #if UNITY_ANDROID
@@ -66,6 +67,8 @@ namespace Watermelon
         }
         public void ShowInterstitialAd()
         {
+            if (PlayerPrefs.GetInt("RemoveAds", 0) == 1) return;
+
             if (_interstitialAd != null && _interstitialAd.CanShowAd())
             {
                 Debug.Log("Showing interstitial ad.");
