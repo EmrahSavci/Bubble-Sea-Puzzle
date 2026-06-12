@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1046219723304",
+    "project_id": "bubble-sea-puzzle",
+    "storage_bucket": "bubble-sea-puzzle.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1046219723304:android:4f0922832eeef442575b1d",
+        "android_client_info": {
+          "package_name": "com.kardelen.bubbleseapuzzle"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgZCUHj-y25bq2vi4zwKBRvltMzxQauNM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

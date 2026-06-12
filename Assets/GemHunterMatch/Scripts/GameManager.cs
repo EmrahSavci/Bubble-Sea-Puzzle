@@ -321,11 +321,11 @@ namespace Match3
             PlayerPrefs.SetInt(gameData.LiveKey, Lives);
             MainCanvas.Instance.UpdateTopBarData();
             PlaySFX(Settings.SoundSettings.LiveLoseSound);
-
+            LifeTimer.Instance.Lives--;
             if (Lives <LifeTimer.Instance.maxLives && !PlayerPrefs.HasKey(LifeTimer.Instance.LifeTimerStartKey))
             {
               LifeTimer.Instance.SaveLifeTimerStart(DateTime.UtcNow);
-               // LifeTimer.Instance.ScheduleLifeNotification();W
+                LifeTimer.Instance.ScheduleLifeNotification();
             }
 
             if (MainCanvas.Instance != null)
